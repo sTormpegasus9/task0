@@ -1,0 +1,10 @@
+EPR Compliance FAQ
+
+Q: What happens if there is a discrepancy between the declared plastic introduced in the market and the ERP procurement records?
+A: A variance of up to 5% is generally acceptable as a standard margin of error for manufacturing loss. If the discrepancy exceeds 5%, an automatic flag is raised for compliance audit.
+
+Q: Who is responsible for conducting the audit?
+A: Independent third-party auditors accredited by the CPCB will conduct the audit upon a flag being raised.
+
+Q: How long should records be maintained?
+A: All procurement and declaration records must be maintained securely for a minimum of 5 years.

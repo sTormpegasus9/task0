@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenPack EPR Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🌿</div>
+                <h2>GreenPack<span>EPR</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li><button class="nav-btn active" data-target="view-submit" aria-label="Navigate to Submit Declaration">Submit Declaration</button></li>
+                <li><button class="nav-btn" data-target="view-summary" aria-label="Navigate to ERP Reconciliation">ERP Reconciliation</button></li>
+                <li><button class="nav-btn" data-target="view-ask" aria-label="Navigate to Knowledge Base">Knowledge Base</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- View: Submit Declaration -->
+            <section id="view-submit" class="view active">
+                <header class="view-header">
+                    <h1>Submit Monthly Declaration</h1>
+                    <p>Enter the plastic quantities introduced into the market for the current period.</p>
+                </header>
+                
+                <div class="card">
+                    <form id="form-submit" class="modern-form">
+                        <div class="form-group row">
+                            <div class="input-col">
+                                <label for="submit-producer-id">Producer ID</label>
+                                <input type="text" id="submit-producer-id" name="producer_id" value="GP-001" required placeholder="e.g., GP-001">
+                            </div>
+                            <div class="input-col">
+                                <label for="submit-month">Month</label>
+                                <input type="text" id="submit-month" name="month" required pattern="\d{4}-\d{2}" placeholder="YYYY-MM (e.g., 2025-01)">
+                            </div>
+                        </div>
+
+                        <div class="form-divider">Material Breakdown (kg)</div>
+
+                        <div class="form-group row">
+                            <div class="input-col">
+                                <label for="rigid-kg">Rigid Plastic</label>
+                                <input type="number" id="rigid-kg" name="rigid_plastic_kg" min="0" step="0.1" required>
+                            </div>
+                            <div class="input-col">
+                                <label for="flexible-kg">Flexible Plastic</label>
+                                <input type="number" id="flexible-kg" name="flexible_plastic_kg" min="0" step="0.1" required>
+                            </div>
+                            <div class="input-col">
+                                <label for="multilayer-kg">Multilayer</label>
+                                <input type="number" id="multilayer-kg" name="multilayer_plastic_kg" min="0" step="0.1" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="btn-submit">
+                            <span class="btn-text">Submit Declaration</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- View: ERP Reconciliation Summary -->
+            <section id="view-summary" class="view hidden">
+                <header class="view-header">
+                    <h1>Reconciliation Summary</h1>
+                    <p>Compare declared quantities against the ERP procurement feed.</p>
+                </header>
+
+                <div class="card">
+                    <form id="form-summary" class="modern-form row-form">
+                        <div class="input-col">
+                            <label for="summary-producer-id">Producer ID</label>
+                            <input type="text" id="summary-producer-id" value="GP-001" required>
+                        </div>
+                        <div class="input-col">
+                            <label for="summary-month">Month</label>
+                            <input type="text" id="summary-month" required pattern="\d{4}-\d{2}" placeholder="YYYY-MM">
+                        </div>
+                        <div class="input-col btn-col">
+                            <button type="submit" class="btn-primary" id="btn-summary">
+                                <span class="btn-text">Check Compliance</span>
+                                <span class="spinner hidden"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Results Area -->
+                <div id="summary-results" class="results-container hidden">
+                    <div class="status-banner" id="summary-status-banner">
+                        <!-- Status injected via JS -->
+                    </div>
+
+                    <div class="narrative-card">
+                        <h3>AI Analysis</h3>
+                        <p id="summary-narrative" class="skeleton-text"></p>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Material Type</th>
+                                    <th>Declared (kg)</th>
+                                    <th>Procured (kg)</th>
+                                    <th>Difference</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summary-table-body">
+                                <!-- Rows injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Knowledge Base (RAG) -->
+            <section id="view-ask" class="view hidden">
+                <header class="view-header">
+                    <h1>EPR Knowledge Base</h1>
+                    <p>Ask questions about compliance rules. Powered by Retrieval-Augmented Generation.</p>
+                </header>
+
+                <div class="chat-container card">
+                    <div class="chat-history" id="chat-history">
+                        <div class="chat-message system">
+                            <div class="message-content">Hello! I'm the GreenPack compliance assistant. Ask me anything about EPR policies or recycling targets.</div>
+                        </div>
+                    </div>
+                    
+                    <form id="form-ask" class="chat-input-area">
+                        <input type="text" id="ask-question" placeholder="e.g., What is the recycling target for rigid plastic?" required minlength="5">
+                        <button type="submit" class="btn-primary icon-btn" id="btn-ask" aria-label="Send Question">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

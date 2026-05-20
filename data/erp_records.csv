@@ -1,0 +1,11 @@
+producer_id,month,material_type,procured_kg
+GP-001,2025-01,rigid,11800
+GP-001,2025-01,flexible,9100
+GP-001,2025-01,multilayer,3150
+GP-001,2025-02,rigid,12500
+GP-001,2025-02,flexible,9800
+GP-001,2025-02,multilayer,3400
+GP-001,2026-04,rigid,12000
+GP-001,2026-04,flexible,9000
+GP-001,2026-04,multilayer,5000
+

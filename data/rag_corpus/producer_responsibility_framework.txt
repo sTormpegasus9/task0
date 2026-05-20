@@ -1,0 +1,7 @@
+Producer Responsibility Framework
+
+The primary role of the producer is to ensure that the plastic they introduce into the domestic market is tracked transparently.
+Environmental Compensation (EC) shall be levied based upon the polluter pays principle, with respect to non-fulfilment of EPR targets by PIBOs.
+The EC is calculated per kilogram of shortfall in meeting the recycling target.
+Payment of EC does not absolve the producer of the EPR obligations; they must still fulfill the unachieved targets in subsequent years.
+Producers are encouraged to engage with local waste management agencies and informal sector workers to improve collection mechanisms.

@@ -1,0 +1,12 @@
+fastapi>=0.111.0
+uvicorn[standard]
+pydantic>=2.0.0
+pydantic-settings
+aiosqlite
+openai
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+httpx
+pytest
+pytest-asyncio>=0.23.0
+python-dotenv
